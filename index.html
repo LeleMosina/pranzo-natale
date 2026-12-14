@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<title>Pranzo di Natale</title>
+<meta name="claude:search" content="A cinematic, phone-first Christmas lunch invitation opened from a QR code. A film-style title sequence with a music box carol opens on a starry sky, then scrolling flies a 3D camera through a snowy night forest to a lit house and into a candlelit dining room, where the menu appears like movie credits, followed by end credits with fireworks. Letterbox bars, film grain, gold script titles.">
+<meta property="og:title" content="Pranzo di Natale">
+<meta property="og:description" content="Il film di Natale di Mattia · Giacomo · Michela">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@400;500&family=Pinyon+Script&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- mondo 3D e livelli fissi -->
+<div id="fb" aria-hidden="true"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<canvas id="snow2d" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div class="grain" id="grain" aria-hidden="true"></div>
+<div id="labels" aria-hidden="true"></div>
+<main id="cards"></main>
+<div class="bar bt" aria-hidden="true"></div>
+<div class="bar bb" aria-hidden="true"></div>
+<div id="flash" aria-hidden="true"></div>
+<div id="dip" aria-hidden="true"></div>
+
+<!-- barra in alto -->
+<header class="top" id="top">
+  <button class="ch-name" id="chName" aria-label="Apri i capitoli">Il viaggio</button>
+  <div class="tbtns">
+    <button class="ibtn" id="audioBtn" aria-label="Musica" aria-pressed="false">
+      <svg class="i-on" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+      <svg class="i-off" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+    </button>
+    <button class="ibtn chbtn" id="chBtn"><svg viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h10"/></svg><span>Capitoli</span></button>
+  </div>
+  <div class="prog"><i id="progFill"></i></div>
+</header>
+
+<!-- indice dei capitoli -->
+<div class="chapters" id="chapters" role="dialog" aria-modal="true" aria-label="Capitoli" hidden>
+  <button class="ibtn close" id="chClose" aria-label="Chiudi"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <p class="ch-k">Capitoli</p>
+  <ol id="chList"></ol>
+  <button class="cta ghost ch-poster" id="chPoster" hidden>Guarda la locandina del menù</button>
+</div>
+
+<!-- scheda piatto -->
+<div class="backdrop" id="backdrop"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Dettaglio piatto" hidden>
+  <button class="ibtn close" id="closeSheet" aria-label="Chiudi"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="sheet-in" id="sheetIn"></div>
+</div>
+
+<!-- sigla -->
+<div id="titles" aria-hidden="true">
+  <p class="t-pres" id="tPres"></p>
+  <div class="t-title"><span class="t-first" id="tFirst"></span><span class="t-rest" id="tRest"></span></div>
+  <p class="t-date" id="tDate"></p>
+  <div class="flare" id="flare"></div>
+</div>
+<button class="skip" id="skip">Salta la sigla</button>
+
+<div id="gate">
+  <div class="gate-in">
+    <p class="gate-k">Un invito per te</p>
+    <button class="seal" id="seal" aria-label="Tocca il sigillo per iniziare">N</button>
+    <p class="gate-t">Tocca il sigillo per iniziare</p>
+    <p class="gate-a"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>Meglio con l'audio acceso</p>
+  </div>
+</div>
+
+<div id="fx" aria-hidden="true"></div>
+
+<!-- binario dello scroll: la sua altezza è la durata del film -->
+<div id="track"><div id="snaps"></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="content.js"></script>
+<script src="music.js"></script>
+<script src="scene.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
